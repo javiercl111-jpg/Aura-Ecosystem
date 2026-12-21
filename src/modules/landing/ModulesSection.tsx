@@ -87,8 +87,8 @@ const ModulesSection = () => {
     {
       logoUrl: '/aura-lite-logo.webp',
       title: 'Aura Lite',
-      shortDescription: 'Gestión de personal y asistencia.',
-      description: 'Controla entradas, salidas y horarios, consulta el Kardex de empleados y da seguimiento a la asistencia desde computadora o celular.',
+      shortDescription: 'Software de Recursos Humanos y control de asistencia.',
+      description: 'Aura Lite centraliza la gestión de empleados y el control de entradas y salidas. Organiza múltiples horarios y turnos, consulta el Kardex y las incidencias, y accede al reporte de asistencia desde computadora o celular.',
       features: ['Múltiples horarios y turnos', 'Ubicación y marcaje offline según configuración', 'Reporte de asistencia en PDF y Excel'],
       color: 'from-teal-300 to-rose-400',
       path: '/#aura-lite',
