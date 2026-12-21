@@ -24,11 +24,11 @@ const HeroSection = () => {
             Conecta tu empresa con una <span className="bg-gradient-to-r from-cyan-200 via-sky-400 to-blue-500 bg-clip-text text-transparent">nueva visión digital.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 md:text-lg">
-            Explora las soluciones Aura Nexus para personas, mantenimiento, documentos e inteligencia empresarial. Cada producto evoluciona a su propio ritmo y presenta su disponibilidad por separado.
+            Conoce Aura Lite para la gestión de empleados y asistencia, y explora nuestras soluciones para mantenimiento, documentos e inteligencia empresarial. Cada producto evoluciona a su propio ritmo y presenta su disponibilidad por separado.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#contacto" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
-              Solicitar información <ArrowRight size={18} aria-hidden="true" />
+            <a href="#aura-lite" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
+              Conocer Aura Lite <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href="#modulos" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-600 px-6 py-3 font-semibold text-white transition-colors hover:border-cyan-400 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
               Explorar soluciones <ArrowUpRight size={18} aria-hidden="true" />

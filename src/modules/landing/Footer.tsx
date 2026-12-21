@@ -2,6 +2,7 @@ import { ArrowUpRight, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const products = [
+  { label: 'Aura Lite', href: '/#aura-lite' },
   { label: 'Aura HCM', href: '/aura-hcm' },
   { label: 'Aura Maintenance OS', href: '/aura-maintenance-os' },
   { label: 'Aura Signature', href: '/aura-signature' },

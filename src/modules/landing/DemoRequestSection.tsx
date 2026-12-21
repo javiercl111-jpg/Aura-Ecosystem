@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, Check } from "lucide-react";
 
 import { createWebsiteOrganization } from "../../services/leadService";
 import type { ConsultingPriority } from "../../types/lead";
+import { AURA_LITE_INTEREST } from "./auraLiteLinks";
 
 const modulesList = [
+  { id: AURA_LITE_INTEREST, name: "Aura Lite / Asistencia y RRHH" },
   { id: "Personas", name: "Personas / Aura HCM" },
   { id: "Operaciones", name: "Operaciones / Aura Maintenance OS" },
   { id: "Documentos", name: "Documentos / Aura Signature" },
@@ -27,6 +29,10 @@ const getRecommendedNextStep = (
   mainChallenge: string,
   interestAreas: string[],
 ): string => {
+  if (interestAreas.includes(AURA_LITE_INTEREST)) {
+    return "Coordinar una demostración de Aura Lite según las necesidades de la empresa.";
+  }
+
   const normalized = `${mainChallenge} ${interestAreas.join(" ")}`.toLowerCase();
 
   if (normalized.includes("operaciones") || normalized.includes("mantenimiento")) {
@@ -61,13 +67,17 @@ const DemoRequestSection = () => {
     notes: "",
   });
 
-  const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
-  useEffect(() => {
-    const interest = new URLSearchParams(search).get("interes");
-    if (interest && modulesList.some((item) => item.id === interest)) {
-      setSelectedAreas((previous) => previous.includes(interest) ? previous : [...previous, interest]);
+  const interest = new URLSearchParams(search).get("interes");
+  const validInterest = interest && modulesList.some((item) => item.id === interest) ? interest : null;
+  const [selectedAreas, setSelectedAreas] = useState<string[]>(() => validInterest ? [validInterest] : []);
+  const [previousSearch, setPreviousSearch] = useState(search);
+  // Add the requested interest when navigation changes, retaining manually selected areas.
+  if (search !== previousSearch) {
+    setPreviousSearch(search);
+    if (validInterest) {
+      setSelectedAreas((previous) => previous.includes(validInterest) ? previous : [...previous, validInterest]);
     }
-  }, [search]);
+  }
 
   const [errors, setErrors] = useState<string[]>([]);
   const [success, setSuccess] = useState(false);
@@ -190,7 +200,7 @@ const DemoRequestSection = () => {
           </span>
 
           <h3 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-100 md:text-5xl mt-4">
-            Hablemos de tu empresa
+            {selectedAreas.includes(AURA_LITE_INTEREST) ? "Solicita una demostración de Aura Lite" : "Hablemos de tu empresa"}
           </h3>
 
           <p className="text-base font-light leading-relaxed text-slate-400 mt-6">
@@ -375,7 +385,7 @@ const DemoRequestSection = () => {
                 disabled={isSubmitting}
                 className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? "Enviando..." : "Solicitar información"}
+                {isSubmitting ? "Enviando..." : selectedAreas.includes(AURA_LITE_INTEREST) ? "Solicitar demostración" : "Solicitar información"}
               </button>
             </form>
           </div>

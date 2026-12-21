@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, CalendarClock, Wrench, Users } from 'lucide-react';
+import { AURA_LITE_CONTACT } from './auraLiteLinks';
 
 const solutions = [
   {
@@ -18,12 +19,12 @@ const solutions = [
     id: 'asistencia',
     icon: CalendarClock,
     label: 'Asistencia y jornadas',
-    title: 'Aura HCM',
+    title: 'Aura Lite',
     subtitle: 'Da visibilidad al control de asistencia',
-    description: 'Conoce cómo se está desarrollando el control de asistencia y la organización de jornadas. La disponibilidad comercial depende de las pruebas y validaciones pendientes.',
-    image: '/Logo%20Aura%20HCM%20oficial.png',
-    path: '/aura-hcm',
-    points: ['Registro y consulta de marcajes', 'Organización de jornadas', 'Validación de capacidades por versión'],
+    description: 'Consulta entradas, salidas, horarios asignados e incidencias. Conoce cómo Aura Lite puede apoyar la operación diaria de Recursos Humanos.',
+    image: '/aura-lite-logo.webp',
+    path: '/#aura-lite',
+    points: ['Registro y consulta de marcajes', 'Múltiples horarios y turnos', 'Reporte de asistencia'],
   },
   {
     id: 'activos',
@@ -90,7 +91,7 @@ const InteractiveSolutionsSection = () => {
           <article ref={resultRef} aria-live="polite" aria-atomic="true" className="scroll-mt-24 relative overflow-hidden rounded-3xl border border-cyan-300/20 bg-gradient-to-br from-[#0d2440] via-[#0b1930] to-[#07101f] p-6 md:p-10">
             <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_150px]">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Solución relacionada · En desarrollo</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">{current.title === "Aura Lite" ? "Solución relacionada" : "Solución relacionada · En desarrollo"}</p>
                 <h3 className="mt-3 text-3xl font-bold text-white">{current.title}</h3>
                 <p className="mt-2 text-lg font-medium text-cyan-200">{current.subtitle}</p>
               </div>
@@ -102,7 +103,7 @@ const InteractiveSolutionsSection = () => {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to={current.path} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Conocer la solución <ArrowRight size={18} aria-hidden="true" /></Link>
-              <a href={current.title === "Aura HCM" ? "/?interes=Personas#contacto" : "/?interes=Operaciones#contacto"} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-500 px-5 py-3 font-semibold text-white transition-colors hover:border-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Solicitar información</a>
+              <a href={current.title === "Aura Lite" ? AURA_LITE_CONTACT : current.title === "Aura HCM" ? "/?interes=Personas#contacto" : "/?interes=Operaciones#contacto"} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-500 px-5 py-3 font-semibold text-white transition-colors hover:border-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Solicitar información</a>
             </div>
           </article>
         </div>
