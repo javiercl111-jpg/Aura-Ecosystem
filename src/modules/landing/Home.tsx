@@ -1,4 +1,5 @@
 import HeroSection from './HeroSection';
+import AuraLiteSection from './AuraLiteSection';
 import ModulesSection from './ModulesSection';
 import InteractiveSolutionsSection from './InteractiveSolutionsSection';
 import EcosystemArchitectureDiagram from './EcosystemArchitectureDiagram';
@@ -13,6 +14,7 @@ const Home = () => {
   return (
     <>
       <HeroSection />
+      <AuraLiteSection />
       <ModulesSection />
       <InteractiveSolutionsSection />
       <EcosystemArchitectureDiagram />

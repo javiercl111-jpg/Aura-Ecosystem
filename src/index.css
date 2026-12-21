@@ -87,3 +87,16 @@ section[id] {
   scroll-margin-top: 5rem; /* ~80px matching navbar height */
 }
 
+
+/* Keep Aura Lite and its commercial form clear of the fixed navigation. */
+#aura-lite,
+#contacto {
+  scroll-margin-top: 9.5rem;
+}
+
+@media (min-width: 1024px) {
+  #aura-lite,
+  #contacto {
+    scroll-margin-top: 8rem;
+  }
+}

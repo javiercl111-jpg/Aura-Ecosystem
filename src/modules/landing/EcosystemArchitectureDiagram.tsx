@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ShieldAlert, CheckCircle, Database, Layers, Eye, RefreshCw, BarChart3, Users2 } from 'lucide-react';
 
 interface BenefitCardProps {
@@ -70,7 +71,7 @@ const EcosystemArchitectureDiagram = () => {
             No son herramientas aisladas.<br/>Es un ecosistema conectado.
           </h3>
           <p className="text-base md:text-lg text-slate-400 font-light leading-relaxed">
-            Aura unifica personas, operaciones, documentos, mantenimiento e inteligencia de negocio en una sola plataforma SaaS multi-tenant diseñada para empresas de alta exigencia.
+            Aura Nexus presenta una visión de soluciones empresariales para personas, operaciones, documentos, mantenimiento e inteligencia. La disponibilidad y las integraciones se confirman por producto; este diagrama es conceptual.
           </p>
         </div>
 
@@ -92,12 +93,16 @@ const EcosystemArchitectureDiagram = () => {
               <path d="M 50 15 L 75 75" className="stroke-slate-800/60 stroke-[1] fill-none" />
               <path d="M 50 15 L 25 75" className="stroke-slate-800/60 stroke-[1] fill-none" />
 
+              <path d="M 25 75 L 50 91 L 75 75" className="stroke-slate-800/60 stroke-[1] fill-none" />
+
               {/* Central hub spokes (Static) */}
               <path d="M 50 50 L 50 15" className="stroke-slate-700/80 stroke-[1.5] fill-none" strokeDasharray="3, 3" />
               <path d="M 50 50 L 18 38" className="stroke-slate-700/80 stroke-[1.5] fill-none" strokeDasharray="3, 3" />
               <path d="M 50 50 L 82 38" className="stroke-slate-700/80 stroke-[1.5] fill-none" strokeDasharray="3, 3" />
               <path d="M 50 50 L 75 75" className="stroke-slate-700/80 stroke-[1.5] fill-none" strokeDasharray="3, 3" />
               <path d="M 50 50 L 25 75" className="stroke-slate-700/80 stroke-[1.5] fill-none" strokeDasharray="3, 3" />
+
+              <path d="M 50 50 L 50 91" className="stroke-slate-700/80 stroke-[1.5] fill-none" strokeDasharray="3, 3" />
 
               {/* Flowing animated light particles */}
               <motion.path 
@@ -185,8 +190,19 @@ const EcosystemArchitectureDiagram = () => {
             </div>
 
             {/* Modules Radial Nodes */}
-            {/* 1. Control Center */}
-            <div className="absolute left-1/2 top-[15%] -translate-x-1/2 -translate-y-1/2 z-20">
+            {/* Aura Lite is the first product node. */}
+            <Link to="/#aura-lite" aria-label="Conocer Aura Lite" className="absolute left-1/2 top-[15%] z-20 flex min-w-[170px] -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-xl border border-teal-400/55 bg-slate-950/90 px-4 py-2.5 shadow-xl transition-colors hover:border-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300">
+              <div className="flex h-8 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-teal-400/30 bg-slate-900">
+                <img src="/aura-lite-logo.webp" alt="" className="max-h-full max-w-full object-contain" />
+              </div>
+              <div>
+                <span className="block text-[11px] font-bold leading-none text-teal-200">Aura Lite</span>
+                <span className="text-[9px] text-slate-400">Asistencia y RRHH</span>
+              </div>
+            </Link>
+
+            {/* Control Center */}
+            <div className="absolute left-1/2 top-[91%] -translate-x-1/2 -translate-y-1/2 z-20">
               <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/90 shadow-xl min-w-[170px] hover:border-emerald-500/40 hover:shadow-[0_0_15px_rgba(16,185,129,0.1)] transition-colors duration-300">
                 <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden flex-shrink-0">
                   <img src="/aura-control-center.png" alt="Control Center" className="max-h-full max-w-full object-contain" />
@@ -268,6 +284,17 @@ const EcosystemArchitectureDiagram = () => {
                 <p className="text-[10px] text-cyan-400 font-mono uppercase">Eje Central de Datos</p>
               </div>
             </div>
+
+            {/* Aura Lite */}
+            <Link to="/#aura-lite" aria-label="Conocer Aura Lite" className="relative flex items-center gap-4 rounded-xl pl-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300">
+              <div className="z-10 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/50 bg-slate-950 shadow-md">
+                <img src="/aura-lite-logo.webp" alt="" className="max-h-full max-w-full object-contain" />
+              </div>
+              <div className="flex-grow space-y-1 rounded-xl border border-teal-400/40 bg-teal-950/30 p-4 hover:border-teal-300">
+                <h5 className="text-xs font-bold leading-none text-teal-200">Aura Lite</h5>
+                <p className="text-[10px] text-slate-300">Gestión de empleados, control de asistencia y horarios, ubicación y marcaje sin internet según configuración.</p>
+              </div>
+            </Link>
 
             {/* Node 1: Control Center */}
             <div className="relative flex items-center gap-4 pl-3">

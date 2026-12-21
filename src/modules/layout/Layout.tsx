@@ -43,8 +43,8 @@ const Layout = () => {
             />
           </Link>
           
-          <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-7 text-xs lg:text-sm text-slate-400">
-            <Link to="/#inicio" className="hover:text-cyan-400 transition-colors">Inicio</Link>
+          <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-3 lg:gap-5 xl:gap-7 text-xs lg:text-sm text-slate-400">
+            <Link to="/#aura-lite" className="whitespace-nowrap font-semibold text-cyan-300 hover:text-white transition-colors">Aura Lite</Link>
             <a href="/#modulos" className="hover:text-cyan-400 transition-colors">Módulos</a>
             <a href="/#beneficios" className="hover:text-cyan-400 transition-colors">Beneficios</a>
             <a href="/#arquitectura" className="hover:text-cyan-400 transition-colors">Arquitectura</a>
@@ -61,12 +61,13 @@ const Layout = () => {
             </a>
           </div>
         </div>
-        <details className="group relative mt-2 md:hidden">
+        <details className="group relative mt-2 lg:hidden">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 [&::-webkit-details-marker]:hidden">
             <span>Ir a un módulo de Aura</span><span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
           </summary>
           <nav aria-label="Seleccionar módulo Aura" className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-cyan-400/25 bg-slate-950 p-2 shadow-2xl shadow-black/70">
             {[
+              ['Aura Lite', '/#aura-lite'],
               ['Aura HCM', '/aura-hcm'],
               ['Aura Maintenance OS', '/aura-maintenance-os'],
               ['Aura Signature', '/aura-signature'],
@@ -84,7 +85,7 @@ const Layout = () => {
       </header>
 
       {/* Main Content Render */}
-      <main className="flex-grow pt-36 md:pt-32">
+      <main className="flex-grow pt-36 lg:pt-32">
         <Outlet />
       </main>
 

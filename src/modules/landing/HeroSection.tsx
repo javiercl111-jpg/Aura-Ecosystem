@@ -24,11 +24,11 @@ const HeroSection = () => {
             Conecta tu empresa con una <span className="bg-gradient-to-r from-cyan-200 via-sky-400 to-blue-500 bg-clip-text text-transparent">nueva visión digital.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 md:text-lg">
-            Explora las soluciones Aura Nexus para personas, mantenimiento, documentos e inteligencia empresarial. Cada producto evoluciona a su propio ritmo y presenta su disponibilidad por separado.
+            Conoce Aura Lite para la gestión de empleados y asistencia, y explora nuestras soluciones para mantenimiento, documentos e inteligencia empresarial. Cada producto evoluciona a su propio ritmo y presenta su disponibilidad por separado.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#contacto" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
-              Solicitar información <ArrowRight size={18} aria-hidden="true" />
+            <a href="#aura-lite" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
+              Conocer Aura Lite <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href="#modulos" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-600 px-6 py-3 font-semibold text-white transition-colors hover:border-cyan-400 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
               Explorar soluciones <ArrowUpRight size={18} aria-hidden="true" />
@@ -48,7 +48,7 @@ const HeroSection = () => {
               <div><p className="text-[10px] font-semibold uppercase tracking-[.24em] text-cyan-300">Aura Nexus / Ecosystem</p><h2 className="mt-2 text-lg font-semibold text-white sm:text-xl">Un ecosistema. Múltiples posibilidades.</h2></div>
               <span className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">Visión conceptual</span>
             </div>
-            <div className="relative mx-auto mb-5 aspect-square w-full max-w-[470px] overflow-hidden rounded-full">
+            <div className="relative mx-auto mb-5 aspect-square w-full max-w-[470px]">
               <div aria-hidden="true" className="absolute inset-[6%] rounded-full border border-cyan-400/25 shadow-[inset_0_0_55px_rgba(34,211,238,.08)]" />
               <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-dashed border-violet-300/30" />
               <div aria-hidden="true" className="absolute inset-[31%] rounded-full border border-cyan-300/30 bg-cyan-300/[.03]" />
@@ -58,17 +58,18 @@ const HeroSection = () => {
                 <motion.img src="/aura-logo-oficial.png" alt="Aura Nexus: núcleo del ecosistema" className="max-h-full max-w-full object-contain" animate={reducedMotion ? undefined : { scale: [1, 1.05, 1] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} />
               </div>
               {[
-                { label: 'HCM', src: '/aura-hcm.png', href: '/aura-hcm', pos: 'left-[5%] top-[37%]', tone: 'border-cyan-300/50' },
-                { label: 'Maintenance', src: '/aura-maintenance.png', href: '/aura-maintenance-os', pos: 'right-[5%] top-[37%]', tone: 'border-blue-300/50' },
-                { label: 'Signature', src: '/aura-signature.png', href: '/aura-signature', pos: 'left-[20%] bottom-[8%]', tone: 'border-teal-300/50' },
-                { label: 'Intelligence', src: '/aura-intelligence.png', href: '/aura-intelligence', pos: 'right-[20%] bottom-[8%]', tone: 'border-violet-300/50' },
-                { label: 'Control', src: '/aura-control-center.png', href: '/aura-control-center', pos: 'left-1/2 top-[2%] -translate-x-1/2', tone: 'border-emerald-300/50' },
+                { label: 'Aura Lite', name: 'Aura Lite', src: '/aura-lite-logo.webp', href: '/#aura-lite', pos: 'left-1/2 top-[15%]', tone: 'border-teal-300/90 ring-2 ring-teal-300/20', featured: true },
+                { label: 'HCM', name: 'Aura HCM', src: '/aura-hcm.png', href: '/aura-hcm', pos: 'left-[18%] top-[32%]', tone: 'border-cyan-300/50', featured: false },
+                { label: 'Maintenance', name: 'Aura Maintenance OS', src: '/aura-maintenance.png', href: '/aura-maintenance-os', pos: 'left-[82%] top-[32%]', tone: 'border-blue-300/50', featured: false },
+                { label: 'Signature', name: 'Aura Signature', src: '/aura-signature.png', href: '/aura-signature', pos: 'left-[18%] top-[68%]', tone: 'border-teal-300/50', featured: false },
+                { label: 'Intelligence', name: 'Aura Intelligence', src: '/aura-intelligence.png', href: '/aura-intelligence', pos: 'left-[82%] top-[68%]', tone: 'border-violet-300/50', featured: false },
+                { label: 'Control', name: 'Aura Control Center', src: '/aura-control-center.png', href: '/aura-control-center', pos: 'left-1/2 top-[85%]', tone: 'border-emerald-300/50', featured: false },
               ].map((node) => (
-                <Link key={node.href} to={node.href} aria-label={`Explorar Aura ${node.label}`} className={`group absolute z-20 flex w-[25%] max-w-28 flex-col items-center gap-1.5 ${node.pos} focus-visible:rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300`}>
+                <Link key={node.href} to={node.href} aria-label={`Explorar ${node.name}`} className={`group absolute flex w-[27%] max-w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 ${node.pos} ${node.featured ? 'z-30' : 'z-20'} focus-visible:rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300`}>
                   <span className={`flex aspect-square w-[65%] items-center justify-center rounded-2xl border ${node.tone} bg-[#071329]/95 p-1.5 shadow-[0_0_20px_rgba(34,211,238,.12)] transition-transform duration-200 group-hover:scale-110 sm:p-2`}>
                     <img src={node.src} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
                   </span>
-                  <span className="rounded-md bg-slate-950/80 px-1.5 py-0.5 text-center text-[9px] font-semibold text-slate-200 sm:text-[11px]">{node.label}</span>
+                  <span className={`rounded-md bg-slate-950/90 px-1.5 py-0.5 text-center text-[9px] font-semibold sm:text-[11px] ${node.featured ? 'text-teal-200' : 'text-slate-200'}`}>{node.label}</span>
                 </Link>
               ))}
             </div>

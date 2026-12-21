@@ -10,9 +10,10 @@ interface ModuleCardProps {
   features: string[];
   color: string;
   path: string;
+  status?: string;
 }
 
-const ModuleCard = ({ logoUrl, title, shortDescription, description, features, color, path }: ModuleCardProps) => {
+const ModuleCard = ({ logoUrl, title, shortDescription, description, features, color, path, status = "En desarrollo" }: ModuleCardProps) => {
   const reducedMotion = useReducedMotion();
   return (
     <motion.div
@@ -69,7 +70,7 @@ const ModuleCard = ({ logoUrl, title, shortDescription, description, features, c
         {/* Status and CTA */}
         <div className="flex items-center justify-between pt-4 border-t border-slate-900/50">
           <span className="px-2.5 py-1 text-[10px] font-mono tracking-wider uppercase rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold shadow-[0_0_10px_rgba(16,185,129,0.05)]">
-            En desarrollo
+            {status}
           </span>
           <Link to={path} className="flex items-center gap-1.5 text-xs font-semibold text-cyan-400 group-hover:text-cyan-300 transition-colors">
             Conocer más
@@ -83,6 +84,16 @@ const ModuleCard = ({ logoUrl, title, shortDescription, description, features, c
 
 const ModulesSection = () => {
   const modules = [
+    {
+      logoUrl: '/aura-lite-logo.webp',
+      title: 'Aura Lite',
+      shortDescription: 'Software de Recursos Humanos y control de asistencia.',
+      description: 'Aura Lite centraliza la gestión de empleados y el control de entradas y salidas. Organiza múltiples horarios y turnos, consulta el Kardex y las incidencias, y accede al reporte de asistencia desde computadora o celular.',
+      features: ['Múltiples horarios y turnos', 'Ubicación y marcaje offline según configuración', 'Reporte de asistencia en PDF y Excel'],
+      color: 'from-teal-300 to-rose-400',
+      path: '/#aura-lite',
+      status: 'Solicita una demo',
+    },
     {
       logoUrl: '/Logo%20Aura%20HCM%20oficial.png',
       title: 'Aura HCM',
@@ -145,21 +156,8 @@ const ModulesSection = () => {
           </p>
         </div>
 
-        {/* Responsive Grid with xl:grid-cols-6 and lg:grid-cols-3 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
-          {modules.map((mod, index) => {
-            let gridClasses = "col-span-1 md:col-span-1 lg:col-span-1 xl:col-span-2";
-            if (index === 3) {
-              gridClasses = "col-span-1 md:col-span-1 lg:col-span-1 xl:col-span-2 xl:col-start-2";
-            } else if (index === 4) {
-              gridClasses = "col-span-1 md:col-span-2 md:max-w-md md:mx-auto md:w-full lg:col-span-1 lg:max-w-none xl:col-span-2 xl:col-start-auto";
-            }
-            return (
-              <div key={index} className={gridClasses}>
-                <ModuleCard {...mod} />
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {modules.map((mod) => <ModuleCard key={mod.path} {...mod} />)}
         </div>
       </div>
     </section>
